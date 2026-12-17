@@ -1,6 +1,6 @@
 # Understanding map: 30 milestones
 
-The map has 12 background milestones that assemble the channel-discrimination setting from local objects, followed by 18 narrative milestones that connect the serial test, arbitrary-probe converse, constructive parallel receiver, and exact limitations. The allocation reflects the importance of both the quantum-information foundations and the several distinct proof mechanisms. Each phase ends in a synthesis; technical specialist details remain in the proofs.
+The map has 12 background milestones that assemble the channel-discrimination setting from local objects, followed by 18 narrative milestones that connect the serial and memory-limited tests, arbitrary-probe converses, constructive parallel receiver, and exact limitations. The allocation reflects the importance of both the quantum-information foundations and the several distinct proof mechanisms. Each phase ends in a synthesis; technical specialist details remain in the proofs.
 
 The single [educational anchor and bridge](anchor.md) is Watrous, *The Theory of Quantum Information* (2018). Section numbers below refer to that book. The learning targets characterize the project, not any particular reader's prior knowledge.
 
@@ -97,20 +97,20 @@ The single [educational anchor and bridge](anchor.md) is Watrous, *The Theory of
 ### M12 — The complete resource problem
 
 - **Central question:** With these ingredients, what exactly must a depth-separation theorem establish?
-- **Understanding target:** Formulate the balanced spectral promises, forward-only access, one-layer and serial architectures, all-trial criterion, and resource counts; identify which strategies must be covered by a converse.
+- **Understanding target:** Formulate the balanced spectral promises, forward-only access, one-layer and serial architectures, all-trial criterion, and resource counts. For exactly two calls, define the joint retained dimension $`r`$ of all coherent systems crossing the gap; distinguish classical-only retention from strictly parallel access.
 - **Dependencies and story role:** M01–M11; synthesizes the full background framework.
-- **Conceptual connection:** A parallel lower bound must cover entangled probes and collective measurements, not just repetition of a simple Bell test.
+- **Conceptual connection:** A parallel lower bound must cover entangled probes and collective measurements, not just repetition of a simple Bell test. The two-call memory converse must also allow arbitrary instruments, flags, initial entanglement and fresh local ancillas, while charging every surviving coherent reference.
 - **Source pointers:** [Model](../science/model.md); Watrous §§2.2, 3.1, 3.3, 7.1–7.2.
 
 ## Narrative / innovation
 
-### M13 — The exact serial protocol
+### M13 — The exact serial protocol and compressed test
 
-- **Central question:** How does temporal wiring expose the square trace in one measurement?
-- **Understanding target:** Follow the Bell preparation, two consecutive forward calls, Bell-return test and binary decision; account for known gates, qubits and query resources.
+- **Central question:** How does temporal wiring expose the square trace, and what survives a memory-limited cut?
+- **Understanding target:** Follow the Bell preparation, two consecutive forward calls, Bell-return test and binary decision; account for known gates, qubits and query resources. Then work through the retained-half block instrument and the all-outcome randomized decision, including the exact dimension-four benchmark and the covariant Choi compression.
 - **Dependencies and story role:** M03–M07, M12; establishes the constructive serial side.
-- **Conceptual connection:** The recurrence promise makes return probability exactly one versus zero without control, inverse, or eigenbasis knowledge.
-- **Source pointers:** [Serial proof](../science/serial-and-two-query.md); Watrous §2.2–2.3.
+- **Conceptual connection:** The recurrence promise makes the full serial Bell-return probability exactly one versus zero without control, inverse, or eigenbasis knowledge. Under memory compression the return test is probabilistic, and the all-trial decision matters.
+- **Source pointers:** [Serial proof](../science/serial-and-two-query.md); [retained-memory constructions](../science/retained-memory.md); Watrous §2.2–2.3.
 
 ### M14 — Why one call is insufficient
 
@@ -208,13 +208,13 @@ The single [educational anchor and bridge](anchor.md) is Watrous, *The Theory of
 - **Conceptual connection:** Two serial calls beat a linear-in-dimension one-layer call budget under a specific architecture resource model.
 - **Source pointers:** [Parallel lower proof](../science/parallel-lower.md), [parallel construction](../science/parallel-construction.md), [model](../science/model.md).
 
-### M26 — Exact two-parallel performance
+### M26 — Two-call performance across architectures
 
-- **Central question:** What can be determined exactly at the smallest parallel budget beyond one call?
-- **Understanding target:** Relate the symmetric and antisymmetric query sectors to scalar, adjoint and top representations, trace weights and equal-prior versus worst-case discrimination; explain why the optimal antisymmetric probe is supported on a specific sector.
+- **Central question:** What can be determined at the two-call budget, with parallel access or with a charged retained memory?
+- **Understanding target:** Relate the symmetric and antisymmetric query sectors to scalar, adjoint and top representations, trace weights and equal-prior versus worst-case discrimination; explain why the optimal two-parallel probe is supported on the antisymmetric sector. For a two-call retained-memory tester, derive the quadratic rank restriction and its use in a moment-sector bound, obtaining $`d/2-5\leq r_{\min}(d)\leq d/2`$. Recognize the separate classical-gap certificate at dimension four.
 - **Dependencies and story role:** M08, M10, M14, M16, M19; refines the query law at finite budget.
-- **Conceptual connection:** The exact two-call result is not inferred from asymptotic scaling; it characterizes the optimal finite strategy and its distinct Bayes and minimax criteria.
-- **Source pointers:** [Serial and two-query proof](../science/serial-and-two-query.md), [verification](../verification/verify_recurrence.py).
+- **Conceptual connection:** The exact two-parallel-call result is not inferred from asymptotic scaling; it characterizes distinct Bayes and minimax criteria. The charged-cut threshold is a different statement about bounded-error temporal wiring, sharp up to an additive constant in dimension.
+- **Source pointers:** [Serial and two-query proof](../science/serial-and-two-query.md), [retained-memory theorem](../science/retained-memory.md), [classical-gap certificate](../science/classical-gap-certificate.md), [verification](../verification/README.md).
 
 ### M27 — Exact recognition as universal orthogonality
 
@@ -243,7 +243,7 @@ The single [educational anchor and bridge](anchor.md) is Watrous, *The Theory of
 ### M30 — Scientific synthesis and limits
 
 - **Central question:** What does this result establish about temporal versus spatial query access, and what does it leave unproved?
-- **Understanding target:** Integrate the exact two-serial minimum, the matched linear parallel law, the finite two-call optimum and no-finite-exact obstruction; distinguish the balanced unknown-frame forward-access problem from finite known ensembles, general unitary recurrence and real-state copy testing. Separate query complexity from oracle implementation or receiver gate cost.
+- **Understanding target:** Integrate the exact two-serial minimum, the matched linear parallel law, the finite two-parallel optimum, the retained-memory law and no-finite-exact obstruction. Distinguish the balanced unknown-frame forward-access problem from finite known ensembles, general unitary recurrence, inverse-versus-independent echo tests and real-state copy testing. Separate query complexity, retained dimension, oracle implementation and receiver gate cost. Identify the unrestricted dimension-eight rank-three boundary as unresolved.
 - **Dependencies and story role:** M13–M29; synthesizes the complete scientific narrative.
-- **Conceptual connection:** The value of temporal wiring is established for the stated promise and resource rules. Known serial and harmonic ideas have distinct inherited roles; the universal channel-probe converse and exact obstruction require their own proofs.
-- **Source pointers:** [Model](../science/model.md), [related work](../references/RELATED_WORK.md), [parallel construction](../science/parallel-construction.md), [exact-impossibility proof](../science/exact-impossibility.md), [verification](../verification/verify_recurrence.py).
+- **Conceptual connection:** The value of temporal wiring is established for the stated promise and resource rules. Known serial, harmonic and echo-compression ideas have distinct inherited roles; the universal channel-probe and retained-memory converses and exact obstruction require their own proofs.
+- **Source pointers:** [Model](../science/model.md), [related work](../references/RELATED_WORK.md), [retained-memory theorem](../science/retained-memory.md), [parallel construction](../science/parallel-construction.md), [exact-impossibility proof](../science/exact-impossibility.md), [verification](../verification/README.md).

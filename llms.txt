@@ -4,10 +4,14 @@
 
 The channel has dimension d=2^n, n>=2. All trials give a binary answer. Arbitrary parallel probes, reference systems, and joint measurements are allowed. No controlled or inverse access or free calibration. A separate approximate known-gate receiver uses 4d+2 calls and O(d^3(log d)^2) known gates in a basis with arbitrary specified phases; no optimal gate bound or end-to-end oracle implementation claim.
 
+With two serial forward queries and joint retained coherent dimension r, the minimum for worst-case success >=2/3 satisfies d/2-5 <= r_min <= d/2, allowing arbitrary classical flags and fresh ancillary workspace. At d=4, r=1 upper 275/448; at d=8, r=3 is open. The sister echo promise has different oracle correlations.
+
 ## Primary sources
 - [README](README.md): claim synopsis, bounds, scope, links
 - [Model](science/model.md): spectral promises, access, minimax and Haar averages
 - [Serial and exact two-query](science/serial-and-two-query.md): one- and two-call results; equal-prior and minimax distinction
+- [Retained-memory threshold](science/retained-memory.md): arbitrary-instrument converse, block and covariant constructions, exact finite benchmarks
+- [Classical gap](science/classical-gap-certificate.md): exact d=4 all-classical upper bound
 - [Parallel lower](science/parallel-lower.md): arbitrary-probe linear query lower bound
 - [Parallel construction](science/parallel-construction.md): crossed Choi-pair support measurement, linear query upper bound
 - [No finite exact parallel strategy](science/exact-impossibility.md): open product set and analytic continuation
