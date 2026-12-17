@@ -49,7 +49,7 @@ The single [educational anchor and bridge](anchor.md) is Watrous, *The Theory of
 ### M06 — Bell pairs and operator vectors
 
 - **Central question:** Why does a maximally entangled probe turn a channel call into an operator vector?
-- **Understanding target:** Derive the normalized vectorization identity, Bell amplitude $`\operatorname{Tr}(U)/d`$, and conjugation action on ket/reference factors.
+- **Understanding target:** Derive the normalized vectorization identity, Bell amplitude $`\mathrm{Tr}(U)/d`$, and conjugation action on ket/reference factors.
 - **Dependencies and story role:** M02, M04–M05; links matrix invariants to physical states.
 - **Conceptual connection:** The same Bell geometry becomes a contraction test in the converse and receiver.
 - **Source pointers:** Watrous §1.1, §2.1.3, §2.2.2; [anchor bridge](anchor.md).

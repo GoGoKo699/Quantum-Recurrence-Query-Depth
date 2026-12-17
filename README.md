@@ -29,7 +29,7 @@ The worst-case optimum is separately derived in [the two-query analysis](science
 For a normalized maximally entangled pair $`|\Phi_d\rangle`$, running the unknown device twice on the same register and testing Bell return gives
 
 ```math
-\Pr(\text{Bell return})=\left|\frac{\operatorname{tr}(U^2)}{d}\right|^2.
+\Pr(\text{Bell return})=\left|\frac{\mathrm{tr}(U^2)}{d}\right|^2.
 ```
 
 The value is one for the second-root class and zero for the fourth-root class. For a single simultaneous layer, no output of a call can become the input of another. A collective measurement can nevertheless recover the square information by testing crossed contractions between Choi states. The linear-in-dimension upper bound uses their joint support instead of separately measuring disjoint pairs. The matching lower bound controls the total weight in contraction sectors for every possible parallel probe. Exact impossibility follows from the nonempty interior of a relative product of the two conjugacy classes.
