@@ -30,11 +30,12 @@ For an arbitrary choice of representatives the corresponding phase-invariant sta
 ## Access and resource contract
 
 - Each call applies the ordinary forward channel $`\mathcal U_{b,V}`$ once to a designated $`n`$-qubit register. All uses are counted. The inverse, an oracle-controlled unitary, a basis-dependent measurement of its eigenstates, and a classical description of $`V`$ are not supplied.
-- A sequential strategy may prepare an arbitrary state, interleave the forward calls with operations independent of $`b,V`$, and perform any final measurement. The serial construction below uses no intermediate measurement or dependence on a measurement outcome.
+- A sequential strategy may prepare an arbitrary state, interleave the forward calls with operations independent of $`b,V`$, and perform any final measurement. The exact serial construction uses no intermediate measurement or dependence on a measurement outcome.
+- In the two-call retained-memory problem, place a cut after the first call and its local instrument and before the second call and its local preparation. Charge $`r`$, the **joint Hilbert-space dimension of every accessible coherent system that survives this cut**, including any untouched reference, retained query state, and coherent control or record. Classical flags are free: conditioned on each flag, the joint retained quantum system has dimension at most $`r`$. Arbitrary fresh local ancillas on either side of the cut are free, but any ancilla or part of an entangled pair that remains accessible across it must be charged. The operations before and after the cut may depend on observed classical records, not on the unknown frame. The case $`r=1`$ is classical-only intercall communication, still permitting arbitrary local quantum operations on each side. It is not the same as simultaneous parallel access.
 - A one-layer parallel strategy with $`k`$ calls may prepare an arbitrary joint state of $`k`$ input registers and a private reference. It receives the output of $`\mathcal U_{b,V}^{\otimes k}`$ on those registers, then performs an arbitrary joint measurement, with no output of a call used to prepare another input. Arbitrary entanglement across inputs and with the reference is permitted. There is no bound on nonoracle computation or on the reference dimension in the parallel converse.
 - A strategy returns exactly one bit on every trial. Postselection, a separate inconclusive outcome, and uncharged repetitions are not allowed. A fixed cap of $`k`$ is charged even if a strategy can pad unused calls with discarded inputs. Where several preparations are randomized, their randomness is part of the strategy, not a change in the unknown frame.
 
-The matching query-and-layer result also has an approximate known-gate receiver in the parallel construction, but does not claim an optimal total gate complexity for that global measurement, a lower bound when several oracle layers are allowed, or a bound for fresh independently randomized frames at each use.
+The matching query-and-layer result also has an approximate known-gate receiver in the parallel construction, but does not claim an optimal total gate complexity for that global measurement or a general lower bound when several oracle layers are allowed. The separate retained-memory theorem concerns exactly two serial calls to the same fixed instance and the worst-case target below. Neither result assumes fresh independently randomized frames at each use.
 
 ## Success criteria
 
@@ -44,13 +45,13 @@ For a strategy $`A`$, let $`p_b(A,V)`$ denote its probability of returning the c
 p_{\min}(A)=\min_{b\in\{0,1\}}\inf_{V\in U(d)}p_b(A,V).
 ```
 
-Bounded error means $`p_{\min}(A)\geq 2/3`$; exact recognition means $`p_{\min}(A)=1`$. A useful auxiliary statistic is the equal-prior, Haar-frame Bayes success
+Bounded error means $`p_{\min}(A)\geq 2/3`$; exact recognition means $`p_{\min}(A)=1`$. Define $`r_{\min}(d)`$ to be the least positive integer retained dimension for which a two-forward-call strategy satisfies the bounded-error criterion under the charged-cut contract. A useful auxiliary statistic is the equal-prior, Haar-frame Bayes success
 
 ```math
 p_{\rm av}(A)=\frac{1}{2}\sum_{b=0}^1\int p_b(A,V)\,dV.
 ```
 
-Every strategy has $`p_{\min}(A)\leq p_{\rm av}(A)`$. The Haar average is a proof device, not an assumption about a favorable laboratory distribution. We will state separately when equal-prior and worst-case optima differ. An invariant preparation and readout can make the success probability constant on each conjugacy class, but those two class-conditional probabilities still need not equal each other.
+Every strategy has $`p_{\min}(A)\leq p_{\rm av}(A)`$. The Haar average is a proof device, not an assumption about a favorable laboratory distribution. We will state separately when equal-prior and worst-case optima differ. An invariant preparation and readout can make the success probability constant on each conjugacy class, but those two class-conditional probabilities still need not equal each other. For a two-call construction one may choose a known Haar-random basis change and conjugate both uses by the same change. This does not increase the coherent memory across the cut because the basis label is a classical record. Randomized decisions can equalize the two class-conditional correct probabilities; all outcomes, including nonreturns, contribute to the success criterion.
 
 ## Symmetry reduction for parallel access
 
@@ -76,4 +77,6 @@ We may therefore take $`\rho=\bar\rho`$. Its canonical purification is invariant
 ## Navigation
 
 - [Serial construction and exact two-call optima](serial-and-two-query.md): the constructive recurrence test, the one-call obstruction, and the full optimal two-parallel-call discriminator.
+- [Retained-memory threshold](retained-memory.md): the charged-cut converse and attaining-order two-forward-call constructions.
+- [Classical-gap certificate](classical-gap-certificate.md): the dimension-four upper bound when the retained dimension is one.
 - [Exact one-layer impossibility](exact-impossibility.md): why finite parallel access can never yield a deterministic zero-error answer for both full classes.

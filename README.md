@@ -12,6 +12,7 @@ Two serial calls on one half of a maximally entangled pair give a deterministic 
 | --- | --- |
 | One ordinary forward call | No advantage over fair guessing |
 | Two serial forward calls | Exact recognition; $`2n`$ qubits and $`O(n)`$ known preparation/readout gates |
+| Two serial calls, bounded retained memory | Worst-case success at least 2/3 with retained dimension d/2; lower bound d/2−5 |
 | Two parallel forward calls | Optimal equal-prior success (Haar frame) and optimal worst-case success are computed exactly |
 | One layer, bounded error | $`\Theta(d)=\Theta(2^n)`$ calls for worst-case success at least $`2/3`$ |
 | One layer, exact | No finite number of calls suffices |
@@ -23,6 +24,25 @@ p^{(2)}_{\rm av}=\tfrac12+\frac{1}{(d-1)(d-2)}.
 ```
 
 The worst-case optimum is separately derived in [the two-query analysis](science/serial-and-two-query.md). More generally, $`k\leq d/4`$ parallel calls cannot succeed with worst-case probability $`2/3`$, while $`k=2d+1`$ suffice with independent maximally entangled probes and a joint output measurement. Thus the separation grows exponentially in the number of qubits per queried register.
+
+## Quantum memory across the two-call gap
+
+Charge the joint dimension $`r`$ of every coherent system that survives between calls; classical records and fresh local workspace are free. With exactly two forward calls and a worst-case target of two thirds, the minimum satisfies
+
+```math
+\frac d2-5\leq r_{\min}(d)\leq\frac d2.
+```
+
+The lower bound permits arbitrary adaptive instruments, including entangled input probes and conditional preparation after the gap. It follows by reshuffling the quadratic outcome amplitude into a rank-limited coefficient matrix and controlling the Haar adjoint sector. The upper bound uses a block measurement and an all-trial decision. Covariant compression of an entangled first probe improves finite-dimensional achievable success:
+
+| Dimension | Retained dimension | Verified result |
+| --- | --- | --- |
+| 4 | 1 | Upper bound $`275/448`$ (arbitrary classical-only strategies) |
+| 4 | 2 | Constructive $`331/495`$, improved to $`23/33`$ |
+| 8 | 3 | Constructive $`1239/1990`$; full threshold unresolved |
+| 8 | 4 | Constructive $`17501/26145`$, improved to $`561/830`$ |
+
+The fixed-basis guarantee follows by applying the same random conjugation to both calls. See [retained-memory threshold](science/retained-memory.md) and [classical-gap certificate](science/classical-gap-certificate.md). The sister project [Quantum-Echo-Memory-Cost](https://github.com/GoGoKo699/Quantum-Echo-Memory-Cost) contributes charged-cut accounting and the compression mechanism; its inverse-versus-independent Haar oracle law is different, and is not used as the recurrence moment identity.
 
 ## How the distinction works
 
@@ -44,6 +64,8 @@ This is a query-depth separation for a specified exact promise. All oracle calls
 
 - [Model and success criteria](science/model.md)
 - [Serial construction and exact two-call optima](science/serial-and-two-query.md)
+- [Retained-memory threshold and covariant constructions](science/retained-memory.md)
+- [Classical-gap upper certificate](science/classical-gap-certificate.md)
 - [General parallel lower bound](science/parallel-lower.md)
 - [Matching parallel construction](science/parallel-construction.md)
 - [Exact one-layer impossibility](science/exact-impossibility.md)
