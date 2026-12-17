@@ -14,12 +14,12 @@ Apply the unknown channel to the same input register twice, followed by the two-
 
 ```math
 \left|\langle\Phi_d|(U^2\otimes I)|\Phi_d\rangle\right|^2
-=\left|\frac{\operatorname{tr}U^2}{d}\right|^2.
+=\left|\frac{\mathrm{tr}U^2}{d}\right|^2.
 ```
 
 It is one for class 0 and zero for class 1, for every fixed frame. No inverse, controlled oracle, basis calibration, intermediate measurement, or adaptation is required. The circuit has two sequential forward calls; its nonoracle preparation is $`n`$ Bell pairs, made with $`n`$ Hadamard gates and $`n`$ CNOT gates. Its final test uses their inverse preparation and computational-basis measurement, declaring class 0 precisely when all $`2n`$ measured bits are zero. The quantum width is $`2n`$, and preparation and readout use $`O(n)`$ ordinary gates and $`O(n)`$ one-bit readouts. These costs do not include implementing the unknown oracle.
 
-For the converse with one call, use the normalized vectorization $`|U\rangle\!\rangle/\sqrt{d}`$. Because both promises have trace zero, this vector belongs to the traceless subspace of $`\operatorname{End}(\mathbb C^d)`$. Its conjugation representation is the irreducible adjoint representation of $`SU(d)`$. Haar-averaging either vector's density matrix therefore gives exactly the maximally mixed state on that subspace, namely
+For the converse with one call, use the normalized vectorization $`|U\rangle\!\rangle/\sqrt{d}`$. Because both promises have trace zero, this vector belongs to the traceless subspace of $`\mathrm{End}(\mathbb C^d)`$. Its conjugation representation is the irreducible adjoint representation of $`SU(d)`$. Haar-averaging either vector's density matrix therefore gives exactly the maximally mixed state on that subspace, namely
 
 ```math
 \frac{I_{d^2}-|\Phi_d\rangle\langle\Phi_d|}{d^2-1}.
@@ -52,7 +52,7 @@ Let $`E=\mathbb C^d`$. Its two-fold tensor product splits into the symmetric and
 
 ```math
 E^{\otimes2}=E_+\oplus E_-,\qquad
-E_+=\operatorname{Sym}^2 E,\quad E_-=\Lambda^2 E,\qquad
+E_+=\mathrm{Sym}^2 E,\quad E_-=\Lambda^2 E,\qquad
 D_\pm=\dim E_\pm=\frac{d(d\pm1)}2.
 ```
 
@@ -69,16 +69,16 @@ The channel's two-call operator preserves both subspaces. Denote $`U_\pm=(U\otim
 +\sqrt{\frac{1-\alpha}{D_-}}|U_-\rangle\!\rangle.
 ```
 
-On conjugating $`U`$, each $`\operatorname{End}(E_\pm)`$ transforms by conjugation in the corresponding representation. For $`d\geq4`$, each of those two endomorphism spaces decomposes into three mutually orthogonal irreducible parts:
+On conjugating $`U`$, each $`\mathrm{End}(E_\pm)`$ transforms by conjugation in the corresponding representation. For $`d\geq4`$, each of those two endomorphism spaces decomposes into three mutually orthogonal irreducible parts:
 
 ```math
-\operatorname{End}(E_\pm)=\mathbf 1\oplus\operatorname{ad}\oplus R_\pm.
+\mathrm{End}(E_\pm)=\mathbf 1\oplus\mathrm{ad}\oplus R_\pm.
 ```
 
-Here $`\mathbf 1`$ is the scalar span of the identity, $`\operatorname{ad}`$ is the traceless-matrix adjoint representation, and $`R_+,R_-`$ are inequivalent to one another and to the first two representations. For completeness, the adjoint copy is the image of the map
+Here $`\mathbf 1`$ is the scalar span of the identity, $`\mathrm{ad}`$ is the traceless-matrix adjoint representation, and $`R_+,R_-`$ are inequivalent to one another and to the first two representations. For completeness, the adjoint copy is the image of the map
 
 ```math
-L_\pm(X)=(X\otimes I+I\otimes X)|_{E_\pm},\qquad \operatorname{tr}X=0.
+L_\pm(X)=(X\otimes I+I\otimes X)|_{E_\pm},\qquad \mathrm{tr}X=0.
 ```
 
 It is injective by the norm identity below. The irreducible component $`R_+`$ has highest weight $`(2,0,\ldots,0,-2)`$, realized by the tensor $`e_1^{\otimes2}\otimes (e_d^*)^{\otimes2}`$; $`R_-`$ has highest weight $`(1,1,0,\ldots,0,-1,-1)`$, realized by the tensor $`(e_1\wedge e_2)\otimes(e_{d-1}^*\wedge e_d^*)`$. These vectors are outside the scalar and adjoint copies since their weights do not occur in the latter. The Weyl dimension formula gives
@@ -93,26 +93,26 @@ The scalar and adjoint dimensions sum to $`d^2`$, so this accounts for all of ea
 
 ### Exact scalar and adjoint probabilities
 
-For traceless $`X,Y\in\operatorname{End}(E)`$, direct calculation using the projectors $`(I\pm F)/2`$ onto the two spaces, where $`F`$ interchanges tensor factors, gives
+For traceless $`X,Y\in\mathrm{End}(E)`$, direct calculation using the projectors $`(I\pm F)/2`$ onto the two spaces, where $`F`$ interchanges tensor factors, gives
 
 ```math
 \begin{aligned}
-\operatorname{tr}_{E_\pm} U_\pm
- &=\tfrac12\big((\operatorname{tr}U)^2\pm\operatorname{tr}U^2\big),\\
+\mathrm{tr}_{E_\pm} U_\pm
+ &=\tfrac12\big((\mathrm{tr}U)^2\pm\mathrm{tr}U^2\big),\\
 \langle L_\pm(X),L_\pm(Y)\rangle_{\rm HS}
- &=(d\pm2)\operatorname{tr}(X^\dagger Y),\\
+ &=(d\pm2)\mathrm{tr}(X^\dagger Y),\\
 \langle L_\pm(X),U_\pm\rangle_{\rm HS}
- &=\operatorname{tr}(X^\dagger U)\operatorname{tr}U
-   \pm\operatorname{tr}(X^\dagger U^2).
+ &=\mathrm{tr}(X^\dagger U)\mathrm{tr}U
+   \pm\mathrm{tr}(X^\dagger U^2).
 \end{aligned}
 ```
 
-For example, the second identity follows by expanding the four tensor products in the trace with $`(I\pm F)/2`$, and using $`\operatorname{tr}[F(A\otimes B)]=\operatorname{tr}(AB)`$. The ordinary trace contributes twice $`d\operatorname{tr}(X^\dagger Y)`$ and the swapped trace contributes four copies of $`\operatorname{tr}(X^\dagger Y)`$; after division by two the stated coefficient is obtained.
+For example, the second identity follows by expanding the four tensor products in the trace with $`(I\pm F)/2`$, and using $`\mathrm{tr}[F(A\otimes B)]=\mathrm{tr}(AB)`$. The ordinary trace contributes twice $`d\mathrm{tr}(X^\dagger Y)`$ and the swapped trace contributes four copies of $`\mathrm{tr}(X^\dagger Y)`$; after division by two the stated coefficient is obtained.
 
-Let $`(U^2)_0=U^2-I\operatorname{tr}(U^2)/d`$ be the traceless part of the square. Since $`\operatorname{tr}U=0`$, orthogonal projection of $`|U_\pm\rangle\!\rangle/\sqrt{D_\pm}`$ onto the scalar and adjoint spaces has squared norms
+Let $`(U^2)_0=U^2-I\mathrm{tr}(U^2)/d`$ be the traceless part of the square. Since $`\mathrm{tr}U=0`$, orthogonal projection of $`|U_\pm\rangle\!\rangle/\sqrt{D_\pm}`$ onto the scalar and adjoint spaces has squared norms
 
 ```math
-p_{\mathbf 1,\pm}=\frac{|\operatorname{tr}U^2|^2}{4D_\pm^2},\qquad
+p_{\mathbf 1,\pm}=\frac{|\mathrm{tr}U^2|^2}{4D_\pm^2},\qquad
 p_{\mathrm{ad},\pm}=\frac{\|(U^2)_0\|_{\rm HS}^2}{D_\pm(d\pm2)}.
 ```
 

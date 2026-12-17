@@ -23,11 +23,11 @@ A matrix $`U`$ describes a unitary channel $`X\mapsto UXU^\dagger`$, and multipl
 For operator-vector correspondence use the convention
 
 ```math
-\operatorname{vec}(A)=\sum_{i,j}A_{ij}|i\rangle|j\rangle,
-\qquad |\Phi\rangle=\operatorname{vec}(I)/\sqrt d.
+\mathrm{vec}(A)=\sum_{i,j}A_{ij}|i\rangle|j\rangle,
+\qquad |\Phi\rangle=\mathrm{vec}(I)/\sqrt d.
 ```
 
-Thus a Bell probe turns one forward call into the normalized Choi vector $`|u\rangle=\operatorname{vec}(U)/\sqrt d`$. Its inner product with $`|\Phi\rangle`$ is $`\operatorname{Tr}(U)/d`$. Under conjugation by $`V`$, vectorized operators transform by $`V\otimes\overline V`$. A general purified parallel probe can instead be written as $`\operatorname{vec}(\sqrt\rho)`$, where $`\rho`$ is its query marginal; the normalized vector after the queries is $`\operatorname{vec}(U^{\otimes k}\sqrt\rho)`$. This form does **not** assume independent Bell probes in the converse.
+Thus a Bell probe turns one forward call into the normalized Choi vector $`|u\rangle=\mathrm{vec}(U)/\sqrt d`$. Its inner product with $`|\Phi\rangle`$ is $`\mathrm{Tr}(U)/d`$. Under conjugation by $`V`$, vectorized operators transform by $`V\otimes\overline V`$. A general purified parallel probe can instead be written as $`\mathrm{vec}(\sqrt\rho)`$, where $`\rho`$ is its query marginal; the normalized vector after the queries is $`\mathrm{vec}(U^{\otimes k}\sqrt\rho)`$. This form does **not** assume independent Bell probes in the converse.
 
 For equal-prior output states $`\sigma_0,\sigma_1`$, optimal binary discrimination succeeds with probability $`1/2+\|\sigma_0-\sigma_1\|_1/4`$. Haar averaging is a legal analytical way to upper-bound worst-case success: any worst-case guarantee must also hold on this distribution. The frame is drawn once for all calls in a trial, not independently for each call.
 
@@ -36,11 +36,11 @@ For equal-prior output states $`\sigma_0,\sigma_1`$, optimal binary discriminati
 Take $`d=4`$. Before an unknown conjugation and common phase, choose representative matrices
 
 ```math
-U_0=\operatorname{diag}(1,1,-1,-1),\qquad
-U_1=\operatorname{diag}(1,i,-1,-i).
+U_0=\mathrm{diag}(1,1,-1,-1),\qquad
+U_1=\mathrm{diag}(1,i,-1,-i).
 ```
 
-Both traces are zero, so each single Bell-return probability is zero. After two serial calls on the same half of a Bell pair, the corresponding probability is $`|\operatorname{Tr}(U_b^2)|^2/d^2`$: one for the second-root promise and zero for the fourth-root promise. This is independent of the hidden basis. The other half remains untouched. A Bell-return projector and its complement give a total binary measurement; no trials are dropped.
+Both traces are zero, so each single Bell-return probability is zero. After two serial calls on the same half of a Bell pair, the corresponding probability is $`|\mathrm{Tr}(U_b^2)|^2/d^2`$: one for the second-root promise and zero for the fourth-root promise. This is independent of the hidden basis. The other half remains untouched. A Bell-return projector and its complement give a total binary measurement; no trials are dropped.
 
 Putting two calls on separate registers does not directly multiply their matrices. For independent Choi probes one can instead measure a crossed Bell projector on the two full copies. Its event probability for the second-root case is only $`1/d^2=1/16`$ in this example, and zero in the fourth-root case. The general parallel construction collects pair contractions jointly, rather than measuring disjoint pairs alone. Also, nothing in the example proves the converse against arbitrary entangled parallel probes. See [serial and two-query discrimination](../science/serial-and-two-query.md) and [parallel construction](../science/parallel-construction.md).
 

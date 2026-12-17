@@ -23,10 +23,10 @@ It is the crossed Bell product (Bell between the first output and second referen
 ```math
 \langle s|u\rangle^{\otimes2}
 =\frac{\sum_{a,b}U_{ab}U_{ba}}{d^2}
-=\frac{\operatorname{Tr}(U^2)}{d^2}.
+=\frac{\mathrm{Tr}(U^2)}{d^2}.
 ```
 
-For the balanced second-root promise, $`U^2=e^{2i\theta}I`$, so the squared magnitude is $`1/D`$. For the balanced fourth-root promise, $`\operatorname{Tr}(U^2)=0`$, so it is zero. Both statements hold for all eigenbases and global phases.
+For the balanced second-root promise, $`U^2=e^{2i\theta}I`$, so the squared magnitude is $`1/D`$. For the balanced fourth-root promise, $`\mathrm{Tr}(U^2)=0`$, so it is zero. Both statements hold for all eigenbases and global phases.
 
 For each unordered pair of copy labels $`i<j`$, let $`F_{ij}=|s\rangle\langle s|_{ij}\otimes I_{\rm others}`$ and form the known positive operator
 

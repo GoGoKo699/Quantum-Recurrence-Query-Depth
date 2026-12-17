@@ -4,7 +4,7 @@ Suppose a device implements a closed-system time step whose basis is not calibra
 
 ## Promise
 
-Let $`n\geq 2`$ and $`d=2^n`$. Define two known diagonal unitary matrices, with $`S=\operatorname{diag}(1,i)`$, $`Z=\operatorname{diag}(1,-1)`$:
+Let $`n\geq 2`$ and $`d=2^n`$. Define two known diagonal unitary matrices, with $`S=\mathrm{diag}(1,i)`$, $`Z=\mathrm{diag}(1,-1)`$:
 
 ```math
 D_0=Z\otimes I_{d/2},\qquad D_1=S\otimes Z\otimes I_{d/4}.
@@ -22,10 +22,10 @@ The bit $`b`$ must be returned. The frame $`V`$ is arbitrary, unknown and **fixe
 The distinction concerns channels, so all global phases of a representative describe the same input. The representatives above satisfy
 
 ```math
-\operatorname{tr}U_0=\operatorname{tr}U_1=0,\qquad U_0^2=I_d,\qquad \operatorname{tr}U_1^2=0.
+\mathrm{tr}U_0=\mathrm{tr}U_1=0,\qquad U_0^2=I_d,\qquad \mathrm{tr}U_1^2=0.
 ```
 
-For an arbitrary choice of representatives the corresponding phase-invariant statements are $`|\operatorname{tr}U_b|=0`$, $`U_0^2\propto I_d`$, and $`|\operatorname{tr}U_1^2|=0`$. In particular, class 0 has channel recurrence at two steps, and class 1 does not, although both have recurrence by four steps.
+For an arbitrary choice of representatives the corresponding phase-invariant statements are $`|\mathrm{tr}U_b|=0`$, $`U_0^2\propto I_d`$, and $`|\mathrm{tr}U_1^2|=0`$. In particular, class 0 has channel recurrence at two steps, and class 1 does not, although both have recurrence by four steps.
 
 ## Access and resource contract
 

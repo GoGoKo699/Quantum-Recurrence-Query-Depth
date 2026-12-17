@@ -41,8 +41,8 @@ The spaces $`W_\lambda,M_\lambda`$ carry unitary- and symmetric-group irreducibl
 ```math
 \mathcal W=\bigoplus_\lambda\mathcal W_\lambda,
 \qquad
-\mathcal W_\lambda=\operatorname{End}(W_\lambda)
-\otimes\operatorname{span}\{|I_{M_\lambda}\rangle\!\rangle\}.
+\mathcal W_\lambda=\mathrm{End}(W_\lambda)
+\otimes\mathrm{span}\{|I_{M_\lambda}\rangle\!\rangle\}.
 ```
 
 Matrix spaces mean their vectorizations. The squared norm in each block is exactly $`p_\lambda`$ independently of the unknown unitary, because its action is $`U_\lambda\otimes I_{M_\lambda}`$ with $`U_\lambda`$ unitary.
@@ -57,7 +57,7 @@ Every prequery ket/reference pair marginal is isotropic under common $`V\otimes\
 \alpha\Phi+\frac{1-\alpha}{d^2-1}(I-\Phi),\qquad 0\leq\alpha\leq1.
 ```
 
-Other query-port actions cannot affect this marginal. Pulling the postquery Bell test backwards through $`U`$ on its ket slot rotates the test vector orthogonal to the invariant vector: its overlap is $`\operatorname{Tr}(U)/d`$ up to conjugation, and the unitary is traceless. Hence
+Other query-port actions cannot affect this marginal. Pulling the postquery Bell test backwards through $`U`$ on its ket slot rotates the test vector orthogonal to the invariant vector: its overlap is $`\mathrm{Tr}(U)/d`$ up to conjugation, and the unitary is traceless. Hence
 
 ```math
 \langle E_{ij}\rangle_U=\frac{1-\alpha}{d^2-1}
@@ -137,7 +137,7 @@ R_\lambda(\pi)\otimes\overline{R_\lambda(\sigma)}
 =\frac{\chi_\lambda(\pi\sigma^{-1})}{f_\lambda}.
 ```
 
-The product acts trivially on $`\operatorname{End}(W_\lambda)`$ and cannot connect different matched block labels. Also $`Q`$ commutes with the projection onto $`\mathcal W`$ (diagonal permutation averaging) and the projection onto each matched block (central permutation projectors). Thus $`QBQ`$, compressed to $`\mathcal W`$, acts as a scalar $`\beta_\lambda\in[0,1]`$ on each $`Q\mathcal W_\lambda`$. This follows from the preceding permutation-span argument and positivity of the effect; if a block is zero the scalar can be chosen arbitrarily. It does not assume the entire twirled state is maximally mixed, and accommodates all multiplicity spaces.
+The product acts trivially on $`\mathrm{End}(W_\lambda)`$ and cannot connect different matched block labels. Also $`Q`$ commutes with the projection onto $`\mathcal W`$ (diagonal permutation averaging) and the projection onto each matched block (central permutation projectors). Thus $`QBQ`$, compressed to $`\mathcal W`$, acts as a scalar $`\beta_\lambda\in[0,1]`$ on each $`Q\mathcal W_\lambda`$. This follows from the preceding permutation-span argument and positivity of the effect; if a block is zero the scalar can be chosen arbitrarily. It does not assume the entire twirled state is maximally mixed, and accommodates all multiplicity spaces.
 
 For each hypothesis $`b`$, let $`\ell_{b,\lambda}`$ be the contracted mass in the matched block. Its sum is $`\ell_b\leq\tau`$; the harmonic mass there is $`p_\lambda-\ell_{b,\lambda}`$. The probability of labeling zero is then
 

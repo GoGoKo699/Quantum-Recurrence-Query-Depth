@@ -9,7 +9,7 @@ The proof uses two facts. Perfect discrimination of two pure outputs requires th
 Let $`k\geq1`$ be finite, and write $`\rho`$ for the reduced state of an arbitrary pure probe on the $`k`$ input registers. For a mixed input, give the tester a purification; a perfect strategy on the original probe remains perfect on this enlarged one. With two possible oracle representatives $`U_0,U_1`$, the pure output overlap is
 
 ```math
-f(U_0^\dagger U_1)=\operatorname{tr}\big[\rho(U_0^\dagger U_1)^{\otimes k}\big].
+f(U_0^\dagger U_1)=\mathrm{tr}\big[\rho(U_0^\dagger U_1)^{\otimes k}\big].
 ```
 
 Exact discrimination by one fixed measurement would require this to vanish for **all** class-0/class-1 pairs, since that measurement must accept each class-0 output and reject each class-1 output with certainty. Write $`\mathcal C_b=\{VD_bV^\dagger:V\in U(d)\}`$ for the two conjugacy classes of representatives. We would thus have
@@ -27,7 +27,7 @@ The products all have the same determinant $`\Delta=\det(D_0^\dagger D_1)`$. The
 is a translate of $`SU(d)`$. The function $`f`$ is a polynomial in matrix entries, restricted to this real-analytic manifold. If the product set contains a nonempty relatively open subset, analytic continuation on the connected manifold forces $`f`$ to vanish everywhere on it. In particular, evaluating at any scalar $`W=zI_d`$ with $`z^d=\Delta`$ gives
 
 ```math
-f(zI_d)=z^k\operatorname{tr}\rho=z^k\neq0,
+f(zI_d)=z^k\mathrm{tr}\rho=z^k\neq0,
 ```
 
 which is impossible. We next establish the required interior, without treating the scalar unitary as an actual relative product or oracle instance.
@@ -79,16 +79,16 @@ T_A(\mathcal C_0^\dagger)A^\dagger
  =\mathfrak c_A^\perp.
 ```
 
-Orthogonality is with respect to the real Hilbert-Schmidt inner product. This follows because the orthogonal complement of the image of $`I-\operatorname{Ad}_A`$ is the fixed subspace of $`\operatorname{Ad}_A^{-1}`$, which is precisely $`\mathfrak c_A`$. The same description holds for $`B`$.
+Orthogonality is with respect to the real Hilbert-Schmidt inner product. This follows because the orthogonal complement of the image of $`I-\mathrm{Ad}_A`$ is the fixed subspace of $`\mathrm{Ad}_A^{-1}`$, which is precisely $`\mathfrak c_A`$. The same description holds for $`B`$.
 
 Right-translating the image of the product differential to the identity gives
 
 ```math
-\operatorname{im}(dm)_{(A,B)}(AB)^\dagger
-=\mathfrak c_A^\perp+\operatorname{Ad}_A(\mathfrak c_B^\perp).
+\mathrm{im}(dm)_{(A,B)}(AB)^\dagger
+=\mathfrak c_A^\perp+\mathrm{Ad}_A(\mathfrak c_B^\perp).
 ```
 
-Its orthogonal complement in $`\mathfrak u(d)`$ is $`\mathfrak c_A\cap\operatorname{Ad}_A\mathfrak c_B`$. Since $`\operatorname{Ad}_A`$ fixes $`\mathfrak c_A`$ pointwise, this equals $`\mathfrak c_A\cap\mathfrak c_B`$. By Step 2, the latter is the one-dimensional space of scalar skew-Hermitian matrices. Thus the image is the full traceless skew-Hermitian Lie algebra $`\mathfrak{su}(d)`$, exactly the right-translated tangent space of $`\mathcal M_\Delta`$.
+Its orthogonal complement in $`\mathfrak u(d)`$ is $`\mathfrak c_A\cap\mathrm{Ad}_A\mathfrak c_B`$. Since $`\mathrm{Ad}_A`$ fixes $`\mathfrak c_A`$ pointwise, this equals $`\mathfrak c_A\cap\mathfrak c_B`$. By Step 2, the latter is the one-dimensional space of scalar skew-Hermitian matrices. Thus the image is the full traceless skew-Hermitian Lie algebra $`\mathfrak{su}(d)`$, exactly the right-translated tangent space of $`\mathcal M_\Delta`$.
 
 The product map is therefore a submersion at this pair. By the submersion theorem, the image $`\mathcal C_0^\dagger\mathcal C_1`$ contains a nonempty relatively open set in $`\mathcal M_\Delta`$. Step 1 supplies the contradiction for any finite $`k`$.
 
