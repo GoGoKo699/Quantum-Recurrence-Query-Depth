@@ -1,0 +1,17 @@
+# Quantum Recurrence Query Depth
+
+> Two serial ordinary forward calls exactly distinguish balanced second-root from balanced fourth-root unitaries in a fixed unknown eigenbasis. One simultaneous query layer needs linear-in-dimension calls at bounded worst-case error and cannot be exact at any finite query count.
+
+The channel has dimension d=2^n, n>=2. All trials give a binary answer. Arbitrary parallel probes, reference systems, and joint measurements are allowed. No controlled or inverse access or free calibration. A separate approximate known-gate receiver uses 4d+2 calls and O(d^3(log d)^2) known gates in a basis with arbitrary specified phases; no optimal gate bound or end-to-end oracle implementation claim.
+
+## Primary sources
+- [README](README.md): claim synopsis, bounds, scope, links
+- [Model](science/model.md): spectral promises, access, minimax and Haar averages
+- [Serial and exact two-query](science/serial-and-two-query.md): one- and two-call results; equal-prior and minimax distinction
+- [Parallel lower](science/parallel-lower.md): arbitrary-probe linear query lower bound
+- [Parallel construction](science/parallel-construction.md): crossed Choi-pair support measurement, linear query upper bound
+- [No finite exact parallel strategy](science/exact-impossibility.md): open product set and analytic continuation
+- [Related work](references/RELATED_WORK.md): inherited techniques and comparison boundaries
+- [Verification](verification/README.md): commands, finite checks and limits
+- [Educational anchor](learning/anchor.md)
+- [Learning milestones](learning/milestones.md)
