@@ -162,7 +162,7 @@ For $`d\geq4`$ and $`k\leq d/4`$,
 
 ```math
 \gamma\geq\tfrac12+2/d>\tfrac12,\qquad
-\tau<\frac{d^2}{8(d^2-1)}\leq\frac{2}{15}<\frac16 .
+\frac16>\frac{2}{15}\geq\frac{d^2}{8(d^2-1)}>\tau .
 ```
 
 Hence the Bayesian score, and therefore the worst-case score, is below $`2/3`$. One call also gives exact indistinguishability: normalized Choi vectors of traceless unitaries lie entirely in the same irreducible traceless-matrix space, so their conjugation-twirled single-call Choi states coincide. Every single-call probe is a known reference-side linear filter of the Choi input (after purification).

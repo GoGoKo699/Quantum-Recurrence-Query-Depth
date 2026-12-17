@@ -28,10 +28,10 @@ It is the crossed Bell product (Bell between the first output and second referen
 
 For the balanced second-root promise, $`U^2=e^{2i\theta}I`$, so the squared magnitude is $`1/D`$. For the balanced fourth-root promise, $`\mathrm{Tr}(U^2)=0`$, so it is zero. Both statements hold for all eigenbases and global phases.
 
-For each unordered pair of copy labels $`i<j`$, let $`F_{ij}=|s\rangle\langle s|_{ij}\otimes I_{\rm others}`$ and form the known positive operator
+For each unordered pair of copy labels $`j>i`$, let $`F_{ij}=|s\rangle\langle s|_{ij}\otimes I_{\rm others}`$ and form the known positive operator
 
 ```math
-G=\sum_{i<j}F_{ij},
+G=\sum_{j>i}F_{ij},
 \qquad M=\binom{k}{2}.
 ```
 
@@ -114,7 +114,7 @@ The final inequality uses $`\sin x\geq 2x/\pi`$ for $`x\in[0,\pi/2]`$. Choose th
 Phase estimation controls only known $`G`$-evolutions, not calls to the unknown gate. To implement those evolutions, we can use controlled first-order product formulas for the terms $`F_{ij}`$. Put
 
 ```math
-C=\sum_{e<f}\|[F_e,F_f]\|.
+C=\sum_{f>e}\|[F_e,F_f]\|.
 ```
 
 Only edges sharing a vertex contribute. There are $`M(k-2)`$ such unordered pairs, and $`\|[F_e,F_f]\|\leq2/D`$ by the projector overlap. Therefore
@@ -125,7 +125,7 @@ C\leq\frac{2M(k-2)}D=O(d)
 
 for $`k=2d+1`$. A first-order product formula with $`r`$ steps at time $`t`$ has operator-norm error at most $`t^2 C/(2r)`$. This follows from the integral commutator formula for two Hermitian terms, extended by telescoping over terms and time steps; all evolution products are unitary, so no exponential norm factor is incurred. The same error bound applies to the controlled product.
 
-For phase-estimation times $`t_j=\Delta\,2^j`$, with $`0\leq j<\ell`$, choose a total controlled-evolution operator-norm budget $`\epsilon_{\rm sim}`$ and
+For phase-estimation times $`t_j=\Delta\,2^j`$, with $`\ell>j\geq 0`$, choose a total controlled-evolution operator-norm budget $`\epsilon_{\rm sim}`$ and
 
 ```math
 r_j=\max\left\{1,\left\lceil

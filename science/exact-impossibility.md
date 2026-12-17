@@ -40,7 +40,7 @@ A common proper nonzero reducing subspace $`K`$ for $`P`$ and $`B`$ has dimensio
 
 ```math
 K=\bigoplus_{i=1}^4(K\cap B_i),\qquad
-s=\dim K=\sum_{i=1}^4 k_i,\quad 0<s<d.
+s=\dim K=\sum_{i=1}^4 k_i,\quad d>s>0.
 ```
 
 Because $`P`$ leaves $`K`$ and $`K^\perp`$ invariant, its image splits into an $`l`$-dimensional subspace of $`K`$ and an $`(r-l)`$-dimensional subspace of $`K^\perp`$, for an integer $`l`$ with these dimensions feasible.
