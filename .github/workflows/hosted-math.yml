@@ -1,0 +1,133 @@
+name: Hosted mathematics
+
+on:
+  pull_request:
+    paths:
+      - 'verification/hosted_math/**'
+      - '.github/workflows/hosted-math.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hosted-math-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CAPTURE_REVISION: '8226e18e7530dedf940036300949856b69539b1d'
+      CAPTURE_TREE: 'c78fc680fb92350825e52ec40c23ca5b01e0259a'
+    steps:
+      - name: Check out exact validation helper source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Check out exact merged science source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CAPTURE_REVISION }}
+          path: checked-source
+          persist-credentials: false
+      - name: Verify exact source, scope and helper blobs
+        run: |
+          mkdir -p "$RUNNER_TEMP/hosted-validation"
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          def git(repo, *args):
+              return subprocess.check_output(["git", "-C", repo, *args]).decode().strip()
+          revision = git("checked-source", "rev-parse", "HEAD")
+          tree = git("checked-source", "rev-parse", "HEAD^{tree}")
+          assert revision == os.environ["CAPTURE_REVISION"]
+          assert tree == os.environ["CAPTURE_TREE"]
+          extensions = {".md", ".markdown", ".mdown", ".mkdn", ".mkd"}
+          pages = sorted(p for p in git("checked-source", "ls-tree", "-r", "--name-only", "HEAD").splitlines()
+                         if pathlib.PurePosixPath(p).suffix.lower() in extensions)
+          assert pages == sorted([
+              "README.md", "learning/anchor.md", "learning/milestones.md",
+              "references/RELATED_WORK.md", "science/exact-impossibility.md",
+              "science/model.md", "science/parallel-construction.md",
+              "science/parallel-lower.md", "science/serial-and-two-query.md",
+              "verification/README.md",
+          ]), pages
+          expected = {
+              "capture_hosted_math.cjs": "e8d2c87b345b1c94c11e01b8661f92e4abf8d97d",
+              "probe_hosted_math.cjs": "f83ea9da799bee0b53bd5c57315ae2b4b2d9de43",
+              "check_rendered_math.py": "1d3bf9810d0dfadb844a48b354af80f9b66924bc",
+              "check_completion.py": "d4b9bd29ecefb49998a1859fb4f2443908448be4",
+              "prepare_game_delivery.py": "9eccc167355392a7dd0ebff93feaef54b4898b0b",
+          }
+          helpers = {}
+          for name, expected_blob in expected.items():
+              path = pathlib.Path("verification/hosted_math") / name
+              blob = git(".", "hash-object", str(path))
+              assert blob == expected_blob, (name, blob, expected_blob)
+              helpers[name] = {"git_blob": blob, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+          record = dict(repository=os.environ["GITHUB_REPOSITORY"], commit=revision, tree=tree,
+                        required_pages=pages, helpers=helpers,
+                        helper_source="GoGoKo699/Guinevere@3a9fe4fcdfccdfffa177a5cbc3103a414612624c",
+                        validation_head=git(".", "rev-parse", "HEAD"))
+          (pathlib.Path(os.environ["RUNNER_TEMP"]) / "hosted-validation" / "source-pins.json").write_text(json.dumps(record, indent=2) + "\n")
+          print(json.dumps(record, indent=2))
+          PY
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install pinned runtime on stock runner
+        run: |
+          set -o pipefail
+          npm install --prefix "$RUNNER_TEMP/math-runtime" playwright@1.56.1 mathjax-full@3.2.1 2>&1 | tee "$RUNNER_TEMP/hosted-validation/npm-install.log"
+          node "$RUNNER_TEMP/math-runtime/node_modules/playwright/cli.js" install chromium 2>&1 | tee "$RUNNER_TEMP/hosted-validation/chromium-install.log"
+          browser=$(NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules" node -e 'console.log(require("playwright").chromium.executablePath())')
+          ldd "$browser" | tee "$RUNNER_TEMP/hosted-validation/chromium-libraries.log"
+          if grep -q 'not found' "$RUNNER_TEMP/hosted-validation/chromium-libraries.log"; then exit 1; fi
+      - name: Probe representative inline display and table mathematics
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
+          probe="$RUNNER_TEMP/hosted-validation/probe-readme"
+          if node verification/hosted_math/probe_hosted_math.cjs --root "$GITHUB_WORKSPACE/checked-source" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --page README.md --output "$probe"; then exit 0; fi
+          # Continue only for a source/rendering discrepancy, to collect all defects.
+          # No repeated operation after policy, access or runtime blockers.
+          python3 - "$probe/probe-report.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          p = Path(sys.argv[1])
+          assert p.is_file(), "Probe did not produce a report"
+          result = json.loads(p.read_text())
+          assert result.get("failure_category") == "verification_failure", result.get("failure_category")
+          PY
+      - name: Compare all hosted mathematical expressions at both widths
+        shell: bash
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
+          base="$RUNNER_TEMP/hosted-validation"
+          capture=(node verification/hosted_math/capture_hosted_math.cjs --root "$GITHUB_WORKSPACE/checked-source" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION")
+          if "${capture[@]}" --output "$base/full-first"; then exit 0; fi
+          # A single exact-evidence resume for retryable HTTP transport only.
+          if python3 - "$base/full-first/capture-state.json" <<'PY'
+          import json, re, sys
+          from pathlib import Path
+          p = Path(sys.argv[1])
+          if not p.is_file(): raise SystemExit(1)
+          failed = json.loads(p.read_text()).get("failures")
+          eligible = isinstance(failed, list) and bool(failed) and all(f.get("category") == "transport_failure" for f in failed) and any(re.search(r"HTTP 50[234]", f.get("reason", "")) for f in failed)
+          raise SystemExit(0 if eligible else 1)
+          PY
+          then
+            "${capture[@]}" --resume-from "$base/full-first" --output "$base/full-resume"
+          else
+            exit 1
+          fi
+      - name: Retain source pins, screenshots and actual comparison reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hosted-math-${{ env.CAPTURE_REVISION }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hosted-validation
+          if-no-files-found: error
+          retention-days: 14
