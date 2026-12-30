@@ -63,3 +63,7 @@ The textbook provides the language of states, channels, purifications, measureme
 - The [no-finite-exact proof](../science/exact-impossibility.md) needs a generic joint-commutant argument, a submersion onto a product set of conjugacy classes, and real analyticity on a fixed-determinant coset. This is a separate mathematical obstruction, not a quantitative consequence of the linear lower bound.
 
 The textbook's single-channel discrimination setting does not automatically resolve the promise over continuously varying unitaries with constrained query architecture. The [project proofs](../science/model.md) and [primary literature comparison](../references/RELATED_WORK.md) carry those arguments and their attribution. The [recurrence verifier](../verification/verify_recurrence.py) and [shared-gap checks](../verification/verify_gap_memory.py) corroborate finite instances and exact arithmetic; they do not replace the dimension-uniform proofs.
+
+## Estimating a two-call return
+
+Read John Watrous, [*The Theory of Quantum Information*](https://cs.uwaterloo.ca/~watrous/TQI/), Cambridge, 2018, Chapters 2 and 7. Compare the averaged one-call input and the backward effect from a Bell return. Bound the contribution of small eigenvalues. Then follow the [joint argument](../science/return-estimation.md).
