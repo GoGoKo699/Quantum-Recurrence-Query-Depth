@@ -247,3 +247,9 @@ The single [educational anchor and bridge](anchor.md) is Watrous, *The Theory of
 - **Dependencies and story role:** M13–M29; synthesizes the complete scientific narrative.
 - **Conceptual connection:** The value of temporal wiring is established for the stated promise and resource rules. Known serial, harmonic and echo-compression ideas have distinct inherited roles; the universal channel-probe and retained-memory converses and exact obstruction require their own proofs.
 - **Source pointers:** [Model](../science/model.md), [related work](../references/RELATED_WORK.md), [retained-memory theorem](../science/retained-memory.md), [parallel construction](../science/parallel-construction.md), [exact-impossibility proof](../science/exact-impossibility.md), [verification](../verification/README.md).
+
+## Apply the final milestone
+
+Compute the two-step Bell return of a channel that always prepares the first basis state. Show it equals 1/d² by tracing the reference, then recover the same value from a crossed Bell projector on two Choi states. Explain why the pair projectors in the estimator cannot all be measured independently.
+
+[Compare with the derivation](../science/extension.md) · [Reproduce a finite case](../verification/check_extension.py)
