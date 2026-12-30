@@ -19,3 +19,8 @@ With two serial forward queries and joint retained coherent dimension r, the min
 - [Verification](verification/README.md): commands, finite checks and limits
 - [Educational anchor](learning/anchor.md)
 - [Learning milestones](learning/milestones.md)
+
+## Estimating a two-step return without a spectral promise
+
+- [Model and proof](science/extension.md) — For any memoryless d-level channel, estimating the two-step Bell return at fixed additive error below 1/8 and confidence two thirds takes Θ(d) parallel calls and O(1) calls in two layers.
+- [Finite check](verification/check_extension.py)

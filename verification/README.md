@@ -50,3 +50,7 @@ No verification here establishes an unrestricted converse at dimension eight
 with retained dimension three. The all-outcome covariant construction gives
 a lower bound below the target, and the exhaustive partition computation
 excludes only the specified aligned block family.
+
+## [Estimating a two-step return without a spectral promise](../science/extension.md)
+
+Run `python3 verification/check_extension.py` from the repository root with Python 3.11 and numpy. Successful execution ends without an assertion failure. The finite examples exercise the calculation under the assumptions on the linked page. The general conclusion uses the proof there.
