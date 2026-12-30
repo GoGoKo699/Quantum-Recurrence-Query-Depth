@@ -81,3 +81,9 @@ One educational anchor, [Watrous, *The Theory of Quantum Information*](learning/
 ## Purpose
 
 This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).
+
+## Estimating a two-call return
+
+One forward call per experiment and only classical memory suffice for o(d) calls at additive error 0.1 and confidence two thirds. The optimal sublinear rate remains open.
+
+[Derivation](science/return-estimation.md) · [Coherent-Block-Process-Tomography](https://github.com/GoGoKo699/Coherent-Block-Process-Tomography)

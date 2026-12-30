@@ -242,6 +242,8 @@ The single [educational anchor and bridge](anchor.md) is Watrous, *The Theory of
 
 ### M30 — Scientific synthesis and limits
 
+**Application.** Compare the averaged one-call input and the backward effect from a Bell return. Bound the contribution of small eigenvalues. [Check the argument](../science/return-estimation.md).
+
 - **Central question:** What does this result establish about temporal versus spatial query access, and what does it leave unproved?
 - **Understanding target:** Integrate the exact two-serial minimum, the matched linear parallel law, the finite two-parallel optimum, the retained-memory law and no-finite-exact obstruction. Distinguish the balanced unknown-frame forward-access problem from finite known ensembles, general unitary recurrence, inverse-versus-independent echo tests and real-state copy testing. Separate query complexity, retained dimension, oracle implementation and receiver gate cost. Identify the unrestricted dimension-eight rank-three boundary as unresolved.
 - **Dependencies and story role:** M13–M29; synthesizes the complete scientific narrative.
