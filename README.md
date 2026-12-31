@@ -6,6 +6,10 @@ An unknown ordinary forward unitary channel acts on an $`n`$-qubit register ($`d
 
 Two serial calls on one half of a maximally entangled pair give a deterministic answer. In contrast, even arbitrary entangled inputs and joint output measurements require a number of simultaneous calls linear in the dimension for constant worst-case error.
 
+## [Two forward layers on a fixed drive](science/two-layer-spectrum.md)
+
+Every forward protocol needs at least (d + 1)/3 calls for success 2/3, even with unrestricted depth. One parallel layer of d Bell probes reaches limiting success 3/4. The [joint analysis](science/two-layer-spectrum.md) connects this model with [Floquet-Spectrum-Readout](https://github.com/GoGoKo699/Floquet-Spectrum-Readout).
+
 ## Two-step returns for noisy devices
 
 The spectral promise can be removed for estimation. For any memoryless d-level channel, one collective measurement on parallel Bell probes estimates the two-step Bell return with Θ(d) calls at fixed additive error below 1/8 and confidence two thirds. Two serial layers need only a constant number of calls at that precision. The [quantitative proof](science/extension.md) includes nonunital channels and arbitrary dimensions. Run the [matrix check](verification/check_extension.py) with NumPy.

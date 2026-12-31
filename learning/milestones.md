@@ -255,3 +255,7 @@ The single [educational anchor and bridge](anchor.md) is Watrous, *The Theory of
 Compute the two-step Bell return of a channel that always prepares the first basis state. Show it equals 1/d² by tracing the reference, then recover the same value from a crossed Bell projector on two Choi states. Explain why the pair projectors in the estimator cannot all be measured independently.
 
 [Compare with the derivation](../science/extension.md) · [Reproduce a finite case](../verification/check_extension.py)
+
+## Applying the final milestone to [two forward layers on a fixed drive](../science/two-layer-spectrum.md)
+
+Use John Watrous, [*The Theory of Quantum Information*, chapter 7](https://cs.uwaterloo.ca/~watrous/TQI/TQI.7.pdf) (Cambridge, 2018) for unitary averaging and the symmetric subspace. Track where intermediate processing can correlate the two layers and why a one-layer estimate alone is insufficient. Compare your calculation with the [finite check](../verification/check_two_layer_spectrum.py).
